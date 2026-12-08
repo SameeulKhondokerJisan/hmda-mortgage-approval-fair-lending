@@ -184,14 +184,17 @@ def render_preview() -> None:
     w = g.loc[config.REFERENCE_GROUP]
     g["air"], g["ratio"] = g.approval_rate / w.approval_rate, g.denial_rate / w.denial_rate
     fig = plt.figure(figsize=(16, 9), facecolor="#f3f2f1")
-    ax = fig.add_axes([0.02, 0.56, 0.46, 0.40]); ax.axis("off")
+    ax = fig.add_axes([0.02, 0.56, 0.46, 0.40])
+    ax.axis("off")
     ax.set_title("Approval and denial rates against White applicants", loc="left", fontsize=11)
     cells = [[i, f"{r.applications:,.0f}", f"{r.approval_rate * 100:.1f}%", f"{r.air:.3f}",
               "Below 0.80" if r.air < config.FOUR_FIFTHS else "Passes", f"{r.denial_rate * 100:.1f}%", f"{r.ratio:.2f}"]
              for i, r in g.iterrows()]
     t = ax.table(cellText=cells, colLabels=["Group", "Applications", "Approval rate", "Approval AIR", "Four-fifths",
                                             "Denial rate", "Denial-rate ratio"], loc="center", cellLoc="center")
-    t.auto_set_font_size(False); t.set_fontsize(9); t.scale(1, 1.7)
+    t.auto_set_font_size(False)
+    t.set_fontsize(9)
+    t.scale(1, 1.7)
     ax = fig.add_axes([0.54, 0.58, 0.44, 0.36])
     specs = list(dict.fromkeys(lad.spec))
     groups = [x for x in ("Black", "Hispanic", "Asian", "Other minority") if x in set(lad.applicant_group)]
@@ -200,23 +203,28 @@ def render_preview() -> None:
         v = lad[lad.applicant_group == grp].set_index("spec").reindex(specs).gap_pp
         ax.bar(np.arange(len(specs)) + (i - 1.5) * 0.2, v, 0.2, color=c, label=grp)
     ax.set_xticks(range(len(specs)), [s[2:] for s in specs], fontsize=8)
-    ax.axhline(0, color="black", lw=0.6); ax.legend(fontsize=8, frameon=False, ncol=4)
+    ax.axhline(0, color="black", lw=0.6)
+    ax.legend(fontsize=8, frameon=False, ncol=4)
     ax.set_title("Denial gap vs White as controls are added (pp)", loc="left", fontsize=11)
     piv = it.groupby(["tract_minority_band", "income_band"])[["denied", "applications"]].sum()
     piv = (piv.denied / piv.applications).unstack() * 100
     piv = piv.drop(columns=[c for c in piv.columns if "Missing" in c]).drop(index=[r for r in piv.index if "Unknown" in r])
-    ax = fig.add_axes([0.04, 0.06, 0.42, 0.38]); ax.axis("off")
+    ax = fig.add_axes([0.04, 0.06, 0.42, 0.38])
+    ax.axis("off")
     ax.set_title("Denial rate (%): tract minority share x applicant income band", loc="left", fontsize=11)
     t = ax.table(cellText=[[f"{v:.1f}" for v in row] for row in piv.to_numpy()], rowLabels=[r[2:] for r in piv.index],
                  colLabels=[c[2:] for c in piv.columns], loc="center", cellLoc="center")
-    t.auto_set_font_size(False); t.set_fontsize(8); t.scale(1, 1.8)
+    t.auto_set_font_size(False)
+    t.set_fontsize(8)
+    t.scale(1, 1.8)
     ax = fig.add_axes([0.54, 0.08, 0.44, 0.36])
     pspecs = list(dict.fromkeys(pg.spec))
     for i, (grp, c) in enumerate(zip(["Black", "Hispanic", "Asian"], colors)):
         v = pg[pg.applicant_group == grp].set_index("spec").reindex(pspecs).gap_bps
         ax.bar(np.arange(len(pspecs)) + (i - 1) * 0.25, v, 0.25, color=c, label=grp)
     ax.set_xticks(range(len(pspecs)), [s[2:] for s in pspecs], fontsize=8)
-    ax.axhline(0, color="black", lw=0.6); ax.legend(fontsize=8, frameon=False, ncol=3)
+    ax.axhline(0, color="black", lw=0.6)
+    ax.legend(fontsize=8, frameon=False, ncol=3)
     ax.set_title("Rate spread gap vs White borrowers, conventional 30-year fixed (bps)", loc="left", fontsize=11)
     for a in fig.axes:
         a.spines[["top", "right"]].set_visible(False)

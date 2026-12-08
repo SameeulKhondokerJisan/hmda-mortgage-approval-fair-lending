@@ -20,7 +20,7 @@ import pandas as pd
 import statsmodels.api as sm
 
 from src import config
-from src.stats import GROUP_DUMMIES, design, ols, oaxaca, wilson
+from src.stats import GROUP_DUMMIES, design, oaxaca, ols, wilson
 
 
 def group_rates(rates: pd.DataFrame) -> pd.DataFrame:
