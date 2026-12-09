@@ -1,5 +1,7 @@
 # Mortgage Approval and Fair-Lending Analysis (HMDA 2025)
 
+[![CI](https://github.com/SameeulKhondokerJisan/hmda-mortgage-approval-fair-lending/actions/workflows/ci.yml/badge.svg)](https://github.com/SameeulKhondokerJisan/hmda-mortgage-approval-fair-lending/actions/workflows/ci.yml)
+
 **Who gets turned down for a home-purchase mortgage, why, and how much of the gap between groups is left after
 underwriting factors are accounted for?** This project runs the screens a bank's fair-lending team runs on its
 own HMDA data, on every 2025 U.S. home-purchase application that reached a decision (4,358,716
@@ -87,6 +89,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 make all        # download (1.7 GB), build warehouse, statistics, notebook, tests (about 10 minutes)
 ```
+
+The unit tests run without the data download (`make test`, a few seconds). GitHub Actions runs them, with `ruff check .`, on every push and pull request.
 
 ## Project structure
 
